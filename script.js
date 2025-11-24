@@ -224,7 +224,7 @@ function renderProjects(projects) {
         ).join('');
         
         const imageHTML = project.image 
-            ? `<img src="${project.image}" alt="${project.title}" class="project-img" onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\\'project-placeholder\\'><span>프로젝트 이미지</span></div>';">`
+            ? `<img src="${project.image}" alt="${project.title}" class="project-img">`
             : `<div class="project-placeholder"><span>프로젝트 이미지</span></div>`;
         
         projectCard.innerHTML = `
