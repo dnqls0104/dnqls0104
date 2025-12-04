@@ -2,6 +2,9 @@
 const hamburger = document.querySelector('.hamburger');
 const navMenu = document.querySelector('.nav-menu');
 const navLinks = document.querySelectorAll('.nav-link');
+const heroButtonToggle = document.getElementById('heroButton');
+const experiencePanel = document.getElementById('experiencePanel');
+const experienceClose = document.getElementById('experienceClose');
 
 hamburger.addEventListener('click', () => {
     hamburger.classList.toggle('active');
@@ -37,18 +40,17 @@ navLinks.forEach(link => {
 
 // Navbar background on scroll
 const navbar = document.querySelector('.navbar');
-let lastScroll = 0;
 
 window.addEventListener('scroll', () => {
     const currentScroll = window.pageYOffset;
     
-    if (currentScroll > 100) {
+    if (currentScroll > 50) {
         navbar.style.boxShadow = '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)';
+        navbar.style.backgroundColor = 'rgba(255, 244, 230, 0.95)';
     } else {
-        navbar.style.boxShadow = '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)';
+        navbar.style.boxShadow = '0 1px 2px 0 rgba(0, 0, 0, 0.05)';
+        navbar.style.backgroundColor = 'rgba(255, 244, 230, 0.9)';
     }
-    
-    lastScroll = currentScroll;
 });
 
 // Active navigation link highlighting
@@ -76,6 +78,32 @@ function highlightActiveSection() {
 
 window.addEventListener('scroll', highlightActiveSection);
 
+// Experience panel toggle
+function toggleExperiencePanel(forceOpen) {
+    if (!experiencePanel || !heroButtonToggle) return;
+    const isOpen = experiencePanel.classList.contains('open');
+    const nextState = typeof forceOpen === 'boolean' ? forceOpen : !isOpen;
+    experiencePanel.classList.toggle('open', nextState);
+    heroButtonToggle.setAttribute('aria-expanded', nextState);
+}
+
+function initializeExperiencePanel() {
+    if (heroButtonToggle) {
+        heroButtonToggle.setAttribute('aria-expanded', 'false');
+        heroButtonToggle.addEventListener('click', () => toggleExperiencePanel());
+    }
+
+    if (experienceClose) {
+        experienceClose.addEventListener('click', () => toggleExperiencePanel(false));
+    }
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && experiencePanel?.classList.contains('open')) {
+            toggleExperiencePanel(false);
+        }
+    });
+}
+
 // EmailJS 설정 (선택사항)
 // EmailJS를 사용하려면: https://www.emailjs.com/ 에서 무료 계정 생성 후 아래 값들을 설정하세요
 const EMAILJS_CONFIG = {
@@ -97,13 +125,20 @@ contactForm.addEventListener('submit', async (e) => {
     e.preventDefault();
     
     // Get form values
-    const name = document.getElementById('name').value;
-    const email = document.getElementById('email').value;
-    const message = document.getElementById('message').value;
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const message = document.getElementById('message').value.trim();
     
     // Simple validation
     if (!name || !email || !message) {
-        alert('모든 필드를 입력해주세요.');
+        showMessage('모든 필드를 입력해주세요.', 'error');
+        return;
+    }
+    
+    // Email validation
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+        showMessage('올바른 이메일 주소를 입력해주세요.', 'error');
         return;
     }
     
@@ -111,8 +146,11 @@ contactForm.addEventListener('submit', async (e) => {
     if (EMAILJS_CONFIG.enabled && typeof emailjs !== 'undefined') {
         // Show loading state
         const submitButton = contactForm.querySelector('button[type="submit"]');
-        const originalButtonText = submitButton.textContent;
-        submitButton.textContent = '전송 중...';
+        const btnText = submitButton.querySelector('.btn-text');
+        const btnLoader = submitButton.querySelector('.btn-loader');
+        
+        btnText.style.display = 'none';
+        btnLoader.style.display = 'inline';
         submitButton.disabled = true;
         
         try {
@@ -129,15 +167,16 @@ contactForm.addEventListener('submit', async (e) => {
                 templateParams
             );
             
-            alert('메시지가 성공적으로 전송되었습니다!');
+            showMessage('메시지가 성공적으로 전송되었습니다!', 'success');
             contactForm.reset();
         } catch (error) {
             console.error('이메일 전송 실패:', error);
-            alert('메시지 전송에 실패했습니다. 이메일 클라이언트로 전송을 시도합니다.');
+            showMessage('메시지 전송에 실패했습니다. 이메일 클라이언트로 전송을 시도합니다.', 'warning');
             // Fallback to mailto
             sendViaMailto(name, email, message);
         } finally {
-            submitButton.textContent = originalButtonText;
+            btnText.style.display = 'inline';
+            btnLoader.style.display = 'none';
             submitButton.disabled = false;
         }
     } else {
@@ -145,6 +184,31 @@ contactForm.addEventListener('submit', async (e) => {
         sendViaMailto(name, email, message);
     }
 });
+
+// Show message function
+function showMessage(message, type = 'info') {
+    // Remove existing message if any
+    const existingMessage = document.querySelector('.form-message');
+    if (existingMessage) {
+        existingMessage.remove();
+    }
+    
+    // Create message element
+    const messageEl = document.createElement('div');
+    messageEl.className = `form-message form-message-${type}`;
+    messageEl.textContent = message;
+    
+    // Insert before submit button
+    const submitButton = contactForm.querySelector('button[type="submit"]');
+    contactForm.insertBefore(messageEl, submitButton);
+    
+    // Auto remove after 5 seconds
+    setTimeout(() => {
+        messageEl.style.opacity = '0';
+        messageEl.style.transform = 'translateY(-10px)';
+        setTimeout(() => messageEl.remove(), 300);
+    }, 5000);
+}
 
 // mailto: 방식으로 이메일 전송
 function sendViaMailto(name, email, message) {
@@ -156,7 +220,7 @@ function sendViaMailto(name, email, message) {
     
     // 사용자에게 안내
     setTimeout(() => {
-        alert('이메일 클라이언트가 열렸습니다. 전송 버튼을 눌러주세요.');
+        showMessage('이메일 클라이언트가 열렸습니다. 전송 버튼을 눌러주세요.', 'info');
     }, 500);
 }
 
@@ -199,6 +263,7 @@ function renderHero(hero) {
     }
     if (heroButton) {
         heroButton.textContent = hero.buttonText;
+        heroButton.setAttribute('aria-label', `${hero.buttonText} 카드 열기`);
     }
 }
 
@@ -303,4 +368,5 @@ function initializeAnimations() {
 
 // Load data when DOM is ready
 document.addEventListener('DOMContentLoaded', loadData);
+initializeExperiencePanel();
 

@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>포트폴리오 | Portfolio</title>
     <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 </head>
 <body>
@@ -12,7 +15,9 @@
     <nav class="navbar">
         <div class="container">
             <div class="logo">
-                <a href="#home">Portfolio</a>
+                <a href="#home">
+                    <span class="logo-text">Portfolio</span>
+                </a>
             </div>
             <ul class="nav-menu">
                 <li><a href="#home" class="nav-link">Home</a></li>
@@ -33,7 +38,23 @@
             <div class="hero-content">
                 <h1 class="hero-title" id="heroTitle"></h1>
                 <p class="hero-subtitle" id="heroSubtitle"></p>
-                <a href="#projects" class="btn-primary" id="heroButton"></a>
+                <button type="button" class="btn-primary" id="heroButton"></button>
+            </div>
+            <div class="experience-panel" id="experiencePanel">
+                <div class="experience-card">
+                    <div class="experience-card-header">
+                        <h3>게임 경력</h3>
+                        <button type="button" class="experience-close" id="experienceClose" aria-label="게임 경력 카드 닫기">×</button>
+                    </div>
+                    <p class="experience-description">최근 참여 경험과 강점들을 요약해 두었습니다.</p>
+                    <ul class="experience-list">
+                        <li class="experience-item">프로젝트 VK 일시적 참여</li>
+                        <li class="experience-item">오픈 월드형 소울라이크 게임 플레이 경험 다수</li>
+                        <li class="experience-item">서브 컬쳐 게임 플레이 경험 다수</li>
+                        <li class="experience-item">플레이X4 행사 부스 참여 경험</li>
+                        <li class="experience-item">인디게임 캐릭터 설정 참여 경험</li>
+                    </ul>
+                </div>
             </div>
         </div>
     </section>
@@ -41,7 +62,7 @@
     <!-- Projects Section -->
     <section id="projects" class="projects">
         <div class="container">
-            <h2 class="section-title" id="projectsTitle">프로젝트</h2>
+            <h2 class="section-title" id="projectsTitle">배우고 있는 게임 엔진</h2>
             <div class="projects-grid" id="projectsGrid">
                 <!-- 프로젝트 카드들이 여기에 동적으로 생성됩니다 -->
             </div>
@@ -70,17 +91,20 @@
                 <form class="contact-form" id="contactForm">
                     <div class="form-group">
                         <label for="name">이름</label>
-                        <input type="text" id="name" name="name" required>
+                        <input type="text" id="name" name="name" placeholder="이름을 입력하세요" required>
                     </div>
                     <div class="form-group">
                         <label for="email">이메일</label>
-                        <input type="email" id="email" name="email" required>
+                        <input type="email" id="email" name="email" placeholder="이메일을 입력하세요" required>
                     </div>
                     <div class="form-group">
                         <label for="message">메시지</label>
-                        <textarea id="message" name="message" rows="5" required></textarea>
+                        <textarea id="message" name="message" rows="5" placeholder="메시지를 입력하세요" required></textarea>
                     </div>
-                    <button type="submit" class="btn-primary">전송하기</button>
+                    <button type="submit" class="btn-primary">
+                        <span class="btn-text">전송하기</span>
+                        <span class="btn-loader" style="display: none;">전송 중...</span>
+                    </button>
                 </form>
             </div>
         </div>

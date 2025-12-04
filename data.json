@@ -1,17 +1,17 @@
 {
   "hero": {
-    "title": "안녕하세요,\n개발자(예정)입니다",
+    "title": "안녕하세요,\n강우빈개발자(예정)입니다",
     "subtitle": "창의적인 게임을 만드는 게임 개발자",
-    "buttonText": "개발중인 상황 보기"
+    "buttonText": "게임 경력"
   },
   "projects": {
-    "title": "프로젝트",
+    "title": "배우고 있는 게임 엔진",
     "items": [
     {
       "title": "유니티",
-      "description": "사용자 친화적인 인터페이스와 강력한 기능을 갖춘 모던한 웹 애플리케이션입니다. 반응형 디자인과 최신 기술 스택을 활용하여 개발했습니다.",
-      "tags": ["HTML", "CSS", "JavaScript"],
-      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Unity_Technologies_logo.svg/2560px-Unity_Technologies_logo.svg.png",
+      "description": "게임 웹 환경에서 어도비 플래시로는 구현이 힘든 3D 그래픽을 구현하기 위한 웹 플레이어로 시작했으나 점점 기능이 붙어가면서 게임 엔진의 형태를 갖추게 되었으며, 3D 주로 저사양 및 소규모 게임 개발에 적합하기 때문에 가벼운 모바일 게임 개발에 많이 사용되고 있다.",
+      "tags": ["게임 엔진", "3D 그래픽", "모바일 게임"],
+      "image": "https://unity.com/sites/default/files/styles/16_9_s_scale_width/public/2021-05/unity-editor-hero.jpg?itok=YJqJqJqJ",
       "links": {
         "demo": "#",
         "github": "#"
@@ -19,9 +19,9 @@
     },
     {
       "title": "언리얼 엔진",
-      "description": "직관적인 UX/UI 디자인과 뛰어난 성능을 제공하는 모바일 애플리케이션입니다. 크로스 플랫폼 호환성을 고려하여 개발했습니다.",
-      "tags": ["React", "Node.js", "MongoDB"],
-      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Unreal_Engine_Logo.svg/2560px-Unreal_Engine_Logo.svg.png",
+      "description": "강력한 그래픽 성능과 다양한 개발 옵션, 시장의 동향에 따른 빠른 변화와 적응 등을 장점으로 실시간 3D 그래픽 제작 분야의 산업을 주도하고 있는 엔진으로 많이 사용되고 있다.",
+      "tags": ["게임 엔진", "3D 그래픽", "실시간 렌더링"],
+      "image": "https://www.unrealengine.com/static/images/unreal-engine-5-hero-3840x2160-0beb1a8f6980.jpg",
       "links": {
         "demo": "#",
         "github": "#"
@@ -32,8 +32,8 @@
   "contact": {
     "title": "문의사항이 있으신가요?",
     "description": "프로젝트 협업이나 문의사항이 있으시면 언제든지 연락주세요.",
-    "email": "email@example.com",
-    "phone": "010-1234-5678"
+    "email": "dnqls0104@gmail.com",
+    "phone": "010-2170-8965"
   },
   "footer": {
     "text": "© 2024 Portfolio. All rights reserved."
